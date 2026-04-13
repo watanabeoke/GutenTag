@@ -246,6 +246,19 @@
             font-size: 1.2rem;
             display: none;
         }
+
+        .results-count {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            animation: fade-in-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+        }
+
+        .results-count span {
+            color: var(--accent);
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
@@ -260,6 +273,8 @@
         <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
         <input type="text" id="searchInput" placeholder="Search documents...">
     </div>
+
+    <div class="results-count" id="resultsCount"></div>
 
     <div class="container" id="cardContainer">
         <!-- Cards will be dynamically injected here -->
@@ -315,6 +330,7 @@
         const container = document.getElementById('cardContainer');
         const searchInput = document.getElementById('searchInput');
         const noResults = document.getElementById('noResults');
+        const resultsCount = document.getElementById('resultsCount');
 
         // Format filename to readable title
         function formatTitle(filename) {
@@ -331,10 +347,16 @@
             
             if (files.length === 0) {
                 noResults.style.display = 'block';
+                resultsCount.innerHTML = `<span>0</span> of ${pdfFiles.length} documents`;
                 return;
             }
-            
+
             noResults.style.display = 'none';
+            if (files.length === pdfFiles.length) {
+                resultsCount.innerHTML = `<span>${files.length}</span> documents`;
+            } else {
+                resultsCount.innerHTML = `Showing <span>${files.length}</span> of ${pdfFiles.length} documents`;
+            }
 
             files.forEach((file, index) => {
                 const card = document.createElement('a');
